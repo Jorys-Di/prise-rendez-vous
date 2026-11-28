@@ -1,5 +1,10 @@
 # Country Dagbé — Prise de rendez-vous
 
+**Démo en ligne : https://country-dagbe.onrender.com/c/salon-aicha/**
+(page publique du salon de démo ; espace commerçant : https://country-dagbe.onrender.com/connexion/, compte `demo`)
+
+> Hébergement gratuit Render : le premier chargement peut prendre une trentaine de secondes.
+
 Application de réservation pour un petit commerce (salon, cabinet, atelier), réalisée selon le cahier des charges « Projet 4 — Prise de rendez-vous ».
 Stack : Python 3 · Django · HTMX · SQLite. Fuseau horaire : `Africa/Porto-Novo` (UTC+1).
 
