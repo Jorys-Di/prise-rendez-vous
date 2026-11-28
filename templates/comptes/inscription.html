@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block titre %}Créer mon espace · Country Dagbé{% endblock %}
+{% block contenu %}
+<h1>Créer mon espace</h1>
+<form method="post" class="formulaire">{% csrf_token %}
+  <section class="carte">
+    <h2>Mon compte</h2>
+    {% include '_champs.html' with formulaire=formulaire_compte %}
+  </section>
+  <section class="carte">
+    <h2>Mon commerce</h2>
+    {% include '_champs.html' with formulaire=formulaire_commerce %}
+    <p class="meta">Votre page publique sera à l'adresse /c/votre-identifiant/.</p>
+  </section>
+  <button class="bouton" type="submit">Créer mon espace</button>
+</form>
+{% endblock %}

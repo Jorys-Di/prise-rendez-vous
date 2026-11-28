@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block titre %}Réserver · {{ commerce.nom }}{% endblock %}
+{% block contenu %}
+<p class="fil"><a href="{% url 'service_public' commerce.adresse_publique service.pk %}?date={{ debut|date:'Y-m-d' }}">← Retour aux créneaux</a></p>
+<h1>Confirmer votre rendez-vous</h1>
+<section class="carte">
+  <p><strong>{{ service.nom }}</strong> · {{ debut|date:'l j F Y' }} à {{ debut|date:'H:i' }}</p>
+  <p class="meta">{{ commerce.nom }}</p>
+  <form method="post" class="formulaire">{% csrf_token %}
+    {% include '_champs.html' with formulaire=formulaire %}
+    <button class="bouton" type="submit">Valider la réservation</button>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block titre %}Horaires · Country Dagbé{% endblock %}
+{% block contenu %}
+<h1>Horaires d'ouverture</h1>
+<p class="meta">Cochez les jours d'ouverture. Un jour non coché est fermé.</p>
+<section class="carte">
+  <form method="post" class="formulaire">{% csrf_token %}
+    {% for erreur in formulaire.non_field_errors %}<p class="erreur">{{ erreur }}</p>{% endfor %}
+    <div class="tableau-scroll">
+    <table class="horaires">
+      <thead><tr><th>Jour</th><th>Ouvert</th><th>Ouverture</th><th>Fermeture</th></tr></thead>
+      <tbody>
+      {% for libelle, ouvert, ouverture, fermeture in formulaire.lignes %}
+        <tr>
+          <td>{{ libelle }}</td>
+          <td>{{ ouvert }}</td>
+          <td>{{ ouverture }}</td>
+          <td>{{ fermeture }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    </div>
+    <button class="bouton" type="submit">Enregistrer les horaires</button>
+  </form>
+</section>
+{% endblock %}

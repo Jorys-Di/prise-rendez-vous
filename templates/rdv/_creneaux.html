@@ -1,0 +1,14 @@
+{% if jour %}
+  <h2>Créneaux libres · {{ jour|date:'l j F' }}</h2>
+  {% if creneaux %}
+    <div class="creneaux">
+      {% for debut in creneaux %}
+        <a class="creneau" href="{% url 'reserver' commerce.adresse_publique service.pk %}?debut={{ debut|date:'c'|urlencode }}">{{ debut|date:'H:i' }}</a>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="vide">Aucun créneau libre ce jour-là. Essayez une autre date.</p>
+  {% endif %}
+{% else %}
+  <p class="vide">Choisissez une date pour voir les créneaux.</p>
+{% endif %}

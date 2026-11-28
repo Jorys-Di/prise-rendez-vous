@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block titre %}Fiche du commerce · Country Dagbé{% endblock %}
+{% block contenu %}
+<h1>Fiche du commerce</h1>
+<section class="carte">
+  <form method="post" class="formulaire">{% csrf_token %}
+    {% include '_champs.html' with formulaire=formulaire %}
+    <button class="bouton" type="submit">Enregistrer</button>
+  </form>
+</section>
+{% endblock %}

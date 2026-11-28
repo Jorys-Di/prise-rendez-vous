@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block titre %}Fermetures · Country Dagbé{% endblock %}
+{% block contenu %}
+<h1>Fermetures exceptionnelles</h1>
+<section class="carte">
+  <h2>Ajouter une fermeture</h2>
+  <form method="post" action="{% url 'ajouter_fermeture' %}" class="formulaire">{% csrf_token %}
+    {% include '_champs.html' with formulaire=formulaire %}
+    <button class="bouton" type="submit">Ajouter</button>
+  </form>
+</section>
+<section class="carte">
+  <h2>Jours fermés</h2>
+  {% if fermetures %}
+    <ul class="liste">
+    {% for fermeture in fermetures %}
+      <li>
+        <strong>{{ fermeture.date|date:'l j F Y' }}</strong>{% if fermeture.motif %} · {{ fermeture.motif }}{% endif %}
+        <form method="post" action="{% url 'supprimer_fermeture' fermeture.pk %}" class="en-ligne">{% csrf_token %}
+          <button class="lien-bouton lien-bouton--danger" type="submit">Supprimer</button>
+        </form>
+      </li>
+    {% endfor %}
+    </ul>
+  {% else %}
+    <p class="vide">Aucune fermeture prévue.</p>
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,52 @@
+{% load static %}<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titre %}Country Dagbé{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <script src="https://unpkg.com/htmx.org@2.0.4" defer></script>
+</head>
+<body>
+  <header class="entete">
+    <div class="conteneur entete__ligne">
+      <a class="marque" href="{% url 'accueil' %}">Country <span>Dagbé</span></a>
+      <nav class="nav">
+        {% if user.is_authenticated %}
+          <a href="{% url 'tableau_de_bord' %}">Tableau de bord</a>
+          <a href="{% url 'services' %}">Services</a>
+          <a href="{% url 'horaires' %}">Horaires</a>
+          <a href="{% url 'fermetures' %}">Fermetures</a>
+          <a href="{% url 'fiche' %}">Fiche</a>
+          <form method="post" action="{% url 'deconnexion' %}" class="en-ligne">{% csrf_token %}
+            <button class="lien-bouton" type="submit">Déconnexion</button>
+          </form>
+        {% else %}
+          <a href="{% url 'connexion' %}">Connexion</a>
+          <a class="bouton bouton--petit" href="{% url 'inscription' %}">Créer mon espace</a>
+        {% endif %}
+      </nav>
+    </div>
+    <div class="bande" aria-hidden="true"></div>
+  </header>
+
+  <main class="conteneur">
+    {% if messages %}
+      <ul class="messages">
+        {% for message in messages %}
+          <li class="message message--{{ message.tags }}">{{ message }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+    {% block contenu %}{% endblock %}
+  </main>
+
+  <footer class="pied">
+    <div class="conteneur">
+      <p>Country Dagbé · Prise de rendez-vous · Cotonou, Bénin</p>
+    </div>
+  </footer>
+</body>
+</html>

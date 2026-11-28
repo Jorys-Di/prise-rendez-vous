@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block titre %}{{ service.nom }} · {{ commerce.nom }}{% endblock %}
+{% block contenu %}
+<p class="fil"><a href="{% url 'commerce_public' commerce.adresse_publique %}">← {{ commerce.nom }}</a></p>
+<h1>{{ service.nom }}</h1>
+<p class="meta">{{ service.get_duree_minutes_display }}{% if service.prix_fcfa %} · {{ service.prix_fcfa }} FCFA{% endif %}</p>
+{% if jours %}
+  <section class="carte">
+    <h2>Choisissez une date</h2>
+    <div class="dates">
+      {% for j in jours %}
+        <a class="date{% if j == jour %} date--actif{% endif %}"
+           href="?date={{ j|date:'Y-m-d' }}"
+           hx-get="{% url 'creneaux_partiel' commerce.adresse_publique service.pk %}?date={{ j|date:'Y-m-d' }}"
+           hx-target="#creneaux"
+           hx-push-url="?date={{ j|date:'Y-m-d' }}">
+          <span>{{ j|date:'D' }}</span><strong>{{ j|date:'d' }}</strong><span>{{ j|date:'M' }}</span>
+        </a>
+      {% endfor %}
+    </div>
+  </section>
+  <section class="carte" id="creneaux">
+    {% include 'rdv/_creneaux.html' %}
+  </section>
+{% else %}
+  <p class="vide">Aucune date disponible pour le moment.</p>
+{% endif %}
+{% endblock %}

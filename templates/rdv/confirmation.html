@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block titre %}Confirmation · {{ commerce.nom }}{% endblock %}
+{% block contenu %}
+<section class="carte carte--succes">
+  <p class="badge">{% if rendez_vous.statut == 'confirme' %}Rendez-vous confirmé{% else %}Rendez-vous annulé{% endif %}</p>
+  <h1>Merci {{ rendez_vous.client_nom }} !</h1>
+  <dl class="recap">
+    <dt>Commerce</dt><dd>{{ commerce.nom }}{% if commerce.adresse %} · {{ commerce.adresse }}{% endif %}</dd>
+    <dt>Service</dt><dd>{{ rendez_vous.service.nom }}</dd>
+    <dt>Date</dt><dd>{{ rendez_vous.debut|date:'l j F Y' }}</dd>
+    <dt>Heure</dt><dd>{{ rendez_vous.debut|date:'H:i' }} – {{ rendez_vous.fin|date:'H:i' }}</dd>
+  </dl>
+  {% if rendez_vous.statut == 'confirme' %}
+    <a class="bouton bouton--whatsapp" href="{{ lien_whatsapp }}" target="_blank" rel="noopener">Prévenir le commerçant sur WhatsApp</a>
+    {% if peut_annuler %}
+      <form method="post" action="{% url 'annuler_client' rendez_vous.jeton_annulation %}" onsubmit="return confirm('Annuler ce rendez-vous ?');">{% csrf_token %}
+        <button class="bouton bouton--danger" type="submit">Annuler mon rendez-vous</button>
+      </form>
+      <p class="meta">Gardez cette page : son adresse est votre lien secret pour annuler, jusqu'à 2 heures avant le rendez-vous.</p>
+    {% else %}
+      <p class="meta">L'annulation en ligne n'est plus possible (moins de 2 heures avant le rendez-vous).</p>
+    {% endif %}
+  {% endif %}
+</section>
+{% endblock %}

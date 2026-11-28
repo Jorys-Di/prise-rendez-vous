@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block titre %}Services · Country Dagbé{% endblock %}
+{% block contenu %}
+<h1>Services</h1>
+<p><a class="bouton bouton--petit" href="{% url 'ajouter_service' %}">Ajouter un service</a></p>
+<section class="carte">
+  {% if services %}
+    <table>
+      <thead><tr><th>Nom</th><th>Durée</th><th>Prix</th><th></th></tr></thead>
+      <tbody>
+      {% for service in services %}
+        <tr>
+          <td>{{ service.nom }}</td>
+          <td>{{ service.get_duree_minutes_display }}</td>
+          <td>{% if service.prix_fcfa %}{{ service.prix_fcfa }} FCFA{% else %}–{% endif %}</td>
+          <td class="actions-ligne">
+            <a href="{% url 'modifier_service' service.pk %}">Modifier</a>
+            <form method="post" action="{% url 'supprimer_service' service.pk %}" class="en-ligne" onsubmit="return confirm('Supprimer ce service ?');">{% csrf_token %}
+              <button class="lien-bouton lien-bouton--danger" type="submit">Supprimer</button>
+            </form>
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p class="vide">Aucun service. Ajoutez le premier pour que vos clients puissent réserver.</p>
+  {% endif %}
+</section>
+{% endblock %}

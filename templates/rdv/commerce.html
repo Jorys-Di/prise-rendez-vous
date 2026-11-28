@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block titre %}{{ commerce.nom }} · Réserver{% endblock %}
+{% block contenu %}
+<section class="entete-commerce">
+  <p class="etiquette">Réservation en ligne</p>
+  <h1>{{ commerce.nom }}</h1>
+  {% if commerce.adresse %}<p class="meta">{{ commerce.adresse }}</p>{% endif %}
+</section>
+<h2>Choisissez un service</h2>
+<section class="grille-services">
+  {% for service in services %}
+    <a class="carte carte--service" href="{% url 'service_public' commerce.adresse_publique service.pk %}">
+      <h3>{{ service.nom }}</h3>
+      <p class="meta">{{ service.get_duree_minutes_display }}</p>
+      <p class="prix">{% if service.prix_fcfa %}{{ service.prix_fcfa }} FCFA{% else %}Prix sur demande{% endif %}</p>
+      <span class="bouton bouton--petit">Choisir</span>
+    </a>
+  {% empty %}
+    <p class="vide">Aucun service disponible pour le moment.</p>
+  {% endfor %}
+</section>
+{% endblock %}

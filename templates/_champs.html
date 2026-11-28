@@ -1,0 +1,9 @@
+{% for champ in formulaire %}
+  <div class="champ">
+    {{ champ.label_tag }}
+    {{ champ }}
+    {% for erreur in champ.errors %}<p class="erreur">{{ erreur }}</p>{% endfor %}
+    {% if champ.help_text %}<small class="aide">{{ champ.help_text }}</small>{% endif %}
+  </div>
+{% endfor %}
+{% for erreur in formulaire.non_field_errors %}<p class="erreur">{{ erreur }}</p>{% endfor %}

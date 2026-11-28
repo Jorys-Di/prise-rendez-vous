@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block contenu %}
+<section class="accueil">
+  <p class="etiquette">Cotonou · Bénin</p>
+  <h1>Réservez votre place <span class="vert">en quelques clics</span></h1>
+  <p class="intro">Country Dagbé aide les salons, cabinets et ateliers à gérer leurs rendez-vous. Vos clients choisissent un service et un créneau libre, sans créer de compte. Personne ne peut réserver un créneau déjà pris.</p>
+  <div class="actions">
+    <a class="bouton" href="{% url 'inscription' %}">Créer mon espace</a>
+    <a class="bouton bouton--contour" href="{% url 'commerce_public' 'salon-aicha' %}">Voir la démo</a>
+  </div>
+</section>
+<section class="grille-trois">
+  <article class="carte">
+    <h2>Vos services</h2>
+    <p>Coupe, tresses, soin : chaque service a sa durée (30 min à 2 h) et son prix en FCFA.</p>
+  </article>
+  <article class="carte">
+    <h2>Vos horaires</h2>
+    <p>Ouverture par jour de la semaine et fermetures exceptionnelles pour les jours fériés.</p>
+  </article>
+  <article class="carte">
+    <h2>Des créneaux sûrs</h2>
+    <p>Une case de 30 minutes par tranche. La base de données refuse toute double réservation.</p>
+  </article>
+</section>
+{% endblock %}

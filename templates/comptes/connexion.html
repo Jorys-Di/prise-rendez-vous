@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block titre %}Connexion · Country Dagbé{% endblock %}
+{% block contenu %}
+<h1>Connexion</h1>
+<section class="carte">
+  <form method="post" class="formulaire">{% csrf_token %}
+    {% include '_champs.html' with formulaire=form %}
+    <button class="bouton" type="submit">Se connecter</button>
+  </form>
+  <p class="meta">Pas encore de compte ? <a href="{% url 'inscription' %}">Créer mon espace</a></p>
+</section>
+{% endblock %}
